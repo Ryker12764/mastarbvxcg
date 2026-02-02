@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You Love Me?</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #fce4ec;
+      padding: 50px;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 1.2em;
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .yes-btn {
+      background-color: #8e24aa;
+      color: white;
+    }
+
+    .no-btn {
+      background-color: #d32f2f;
+      color: white;
+    }
+
+    #result {
+      margin-top: 40px;
+      padding: 30px;
+      border-radius: 15px;
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .love-box {
+      background-color: purple;
+      color: red;
+      font-size: 1.4em;
+    }
+
+    .love-box img {
+      margin-top: 20px;
+      width: 150px;
+    }
+
+    .sad-box {
+      font-size: 1.4em;
+      color: #b71c1c;
+    }
+
+    /* 💖 Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 5s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* 💔 Broken heart animation */
+    .broken-heart {
+      font-size: 50px;
+      animation: shake 0.5s ease-in-out 3;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Do you love me? 💘</h1>
+
+  <button class="yes-btn" onclick="sayYes()">Yes</button>
+  <button class="no-btn" onclick="sayNo()">No</button>
+
+  <div id="result"></div>
+
+  <script>
+    let noClickCount = 0;
+    let heartInterval;
+
+    function sayYes() {
+      const result = document.getElementById("result");
+      result.style.display = "block";
+      result.className = "love-box";
+
+      result.innerHTML = `
+        <p>
+          I love you more 💖🥰<br>
+          Can't wait to see you and hold you tight 💕
+        </p>
+        <img src="https://i.imgur.com/9bK0FZp.png" alt="Cute Teddy Bear">
+      `;
+
+      if (!heartInterval) {
+        heartInterval = setInterval(createHeart, 400);
+      }
+    }
+
+    function sayNo() {
+      const result = document.getElementById("result");
+      result.style.display = "block";
+      result.className = "sad-box";
+
+      const text =
+        noClickCount % 2 === 0
+          ? "Am I not that handsome"
+          : "Please tell me that is a prank";
+
+      result.innerHTML = `
+        <p>${text}</p>
+        <div class="broken-heart">💔</div>
+      `;
+
+      noClickCount++;
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+  </script>
+
+</body>
+</html>
